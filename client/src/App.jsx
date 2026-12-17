@@ -16,16 +16,16 @@ function App() {
       <Routes>
         <Route element={<Layout />}>
           {/* Public routes */}
-          <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+          <Route path='/' element={<Home />} />
+          <Route path='/login' element={<Login />} />
+          <Route path='/register' element={<Register />} />
 
           {/* Protected routes */}
           <Route element={<ProtectedRoute />}>
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/assessment" element={<Assessment />} />
-            <Route path="/history" element={<History />} />
-            <Route path="/history/:id" element={<AssessmentDetails />} />
+            <Route path='/dashboard' element={<Dashboard />} />
+            <Route path='/assessment' element={<Assessment />} />
+            <Route path='/history' element={<History />} />
+            <Route path='/history/:id' element={<AssessmentDetails />} />
           </Route>
         </Route>
       </Routes>
