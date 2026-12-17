@@ -30,7 +30,7 @@ const testOpenRouter = async (message) => {
 };
 
 const sendAIRequest = async (messages) => {
-  const maxAttempts = 3;
+  const maxAttempts = 2;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
@@ -155,8 +155,6 @@ The response MUST ALWAYS be a valid JSON object.
   const response = await sendAIRequest([systemMessage, ...messages]);
 
   const content = response.choices[0].message.content;
-
-  console.log('Raw AI response:', content);
 
   let parsed;
 

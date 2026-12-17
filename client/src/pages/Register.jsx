@@ -8,7 +8,7 @@ function Register() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-
+  const [registeredEmail, setRegisteredEmail] = useState('');
   const handleSubmit = async (event) => {
     event.preventDefault();
 
@@ -18,7 +18,10 @@ function Register() {
     try {
       const data = await register(name, email, password);
 
-      console.log('Registration successful:', data);
+      setRegisteredEmail(data.user.email);
+      setName('');
+      setEmail('');
+      setPassword('');
     } catch (error) {
       setError(error.message);
     } finally {
@@ -28,6 +31,18 @@ function Register() {
 
   return (
     <div>
+      {registeredEmail && (
+        <div
+          style={{
+            border: '1px solid green',
+            padding: '12px',
+            marginBottom: '16px',
+          }}
+        >
+          <strong>Registered successfully</strong>
+          <p>Account created for {registeredEmail}</p>
+        </div>
+      )}
       <h1>Register</h1>
 
       {error && <p>{error}</p>}
@@ -39,7 +54,7 @@ function Register() {
           <br />
 
           <input
-            type="text"
+            type='text'
             value={name}
             onChange={(event) => setName(event.target.value)}
           />
@@ -53,7 +68,7 @@ function Register() {
           <br />
 
           <input
-            type="email"
+            type='email'
             value={email}
             onChange={(event) => setEmail(event.target.value)}
           />
@@ -67,7 +82,7 @@ function Register() {
           <br />
 
           <input
-            type="password"
+            type='password'
             value={password}
             onChange={(event) => setPassword(event.target.value)}
           />
@@ -75,7 +90,7 @@ function Register() {
 
         <br />
 
-        <button type="submit" disabled={loading}>
+        <button type='submit' disabled={loading}>
           {loading ? 'Registering...' : 'Register'}
         </button>
       </form>

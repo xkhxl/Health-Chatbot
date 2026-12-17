@@ -28,9 +28,6 @@ function Assessment() {
     try {
       // 1. Save the assessment to MongoDB
       const assessmentResponse = await createAssessment(token, assessmentData);
-
-      console.log('Assessment created:', assessmentResponse);
-
       setAssessment(assessmentResponse.assessment);
 
       // 2. Build the initial message for the AI
@@ -64,8 +61,6 @@ Ask one useful follow-up question if more information is needed.
 
       // 4. Send the initial message to the AI
       const aiResponse = await analyzeConversation(token, [initialMessage]);
-
-      console.log('AI response:', aiResponse);
 
       // 5. Store the AI response
       setAiResponse(aiResponse.result);
@@ -112,7 +107,7 @@ Ask one useful follow-up question if more information is needed.
       // 3. Send the entire conversation to the AI
       const aiResponse = await analyzeConversation(token, updatedMessages);
 
-      console.log('AI response:', aiResponse);
+  
 
       // 4. Store the AI response
       setAiResponse(aiResponse.result);
@@ -133,8 +128,6 @@ Ask one useful follow-up question if more information is needed.
           assessment._id,
           aiResponse.result,
         );
-
-        console.log('AI result saved:', savedAssessment);
 
         // Update the assessment in React state
         setAssessment(savedAssessment.assessment);

@@ -19,10 +19,7 @@ function Login() {
     setLoading(true);
 
     try {
-      const data = await login(email, password);
-
-      console.log('Login successful:', data);
-
+      await login(email, password);
       navigate('/dashboard');
     } catch (error) {
       setError(error.message);
